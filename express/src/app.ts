@@ -29,6 +29,5 @@ app.get("/", (req: Request, res: Response) => {
         author: "imrannazirmim",
     });
 });
-
 export default app;
 

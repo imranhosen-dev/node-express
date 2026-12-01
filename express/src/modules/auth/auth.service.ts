@@ -13,7 +13,7 @@ const loginUserDB = async (payload: { email: string; password: string }) => {
         `
         SELECT * FROM users WHERE email=$1
         `,
-        [email],    
+        [email],
     );
     if (user.rowCount === 0) {
         throw new Error("Invalid Credintials");
@@ -29,6 +29,7 @@ const loginUserDB = async (payload: { email: string; password: string }) => {
         id: user.rows[0].id,
         name: user.rows[0].name,
         email: user.rows[0].email,
+        role: user.rows[0].role,
     };
     const jwtAccessToken = jwt.sign(jwtPayload, config.jwt, {
         expiresIn: "1d",
